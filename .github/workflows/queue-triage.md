@@ -50,7 +50,7 @@ on:
   # enqueued the PR, actor/triggering_actor on the resulting merge-group run
   # is the bot, and gh-aw's default role check would otherwise silently
   # reject the run.
-  bots: ["cgwaltersbot[bot]"]
+  bots: ["${{ vars.GH_AW_APP_BOT_SLUG }}"]
 
 # Two conditions folded into one if:
 #
@@ -118,7 +118,7 @@ tools:
     # comment after upgrading the gh-aw pin — toolset restriction may work by
     # then.
     min-integrity: approved
-    trusted-users: ["cgwaltersbot[bot]"]
+    trusted-users: ["${{ vars.GH_AW_APP_BOT_SLUG }}"]
 
 safe-outputs:
   # The detection job defaults to ubuntu-latest rather than following runs-on.

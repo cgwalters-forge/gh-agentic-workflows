@@ -48,25 +48,11 @@ on:
     # the underlying event (merge_group vs. pull_request).
     workflows: ["CI"]
     types: [completed]
-    # No branches: filter here, unlike queue-triage.md's
-    # branches: ["gh-readonly-queue/**"]. A PR's head branch can be named
-    # anything — there's no stable pattern to filter on the way the merge
-    # queue's gh-readonly-queue/** naming gives queue-triage.md. The if:
-    # guard below (event == 'pull_request') is the actual discriminator
-    # that keeps this workflow from double-processing a merge-group run.
-    # (gh-aw's compiler warns "workflow_run trigger should include branch
-    # restrictions" for this — expected and accepted; the if: guard below
-    # is the real filter, not a branches: pattern.)
-    branches:
-      - main
-  # queue-triage.md hardcodes "cgwaltersbot[bot]" here; this file uses the
-  # variable form review.md/fix.md use instead, so swapping the pipeline's
-  # bot identity later is a repo-variable update, not a workflow edit (see
-  # README.md's "Repository setup checklist"). Needed for the same reason
-  # as review.md/fix.md: if the pipeline's own App pushed the commit that
-  # triggered this CI run, actor/triggering_actor on the resulting
-  # workflow_run is the bot, and gh-aw's default role check would otherwise
-  # silently reject it.
+    # Accept gh-aw's missing branch restriction warning: workflow_run matches
+    # the triggering run's head branch, and PR branches can have any name.
+    # The if: guard below selects pull_request runs and excludes merge_group.
+  # Like queue-triage.md, use the repository's App bot slug so gh-aw's role
+  # check accepts runs triggered by commits pushed by the pipeline's App.
   bots: ["${{ vars.GH_AW_APP_BOT_SLUG }}"]
 
 # Same two-condition if: as queue-triage.md's merge_group check, but for the
